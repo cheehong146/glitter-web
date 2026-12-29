@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffb6dc" />
+  <title>One Little Question 💗</title>
+  <style>
+    :root {
+      --pink: #ff69b4;
+      --deep-pink: #e83e91;
+      --pale: #fff0f8;
+      --purple: #c7a1ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+      color: #a72d70;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,255,255,.95) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 80% 30%, rgba(255,255,255,.8) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 35% 75%, rgba(255,255,255,.9) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 70% 85%, rgba(255,255,255,.9) 0 1px, transparent 2px),
+        linear-gradient(135deg, #ffc6e4, #f7baff 48%, #ff9dcc);
+      background-size: 37px 41px, 53px 47px, 61px 59px, 43px 67px, cover;
+    }
+
+    /* Glittery Y2K overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .58;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' opacity='.9'%3E%3Cpath d='M20 10l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Cpath d='M135 50l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='80' cy='125' r='2'/%3E%3Ccircle cx='155' cy='145' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: screen;
+    }
+
+    .sparkle {
+      position: fixed;
+      color: rgba(255,255,255,.9);
+      text-shadow: 0 0 9px white, 0 0 18px #fff;
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+      pointer-events: none;
+      user-select: none;
+    }
+    .s1 { top: 12%; left: 13%; font-size: 28px; }
+    .s2 { top: 22%; right: 15%; font-size: 19px; animation-delay: .7s; }
+    .s3 { bottom: 16%; left: 19%; font-size: 22px; animation-delay: 1.2s; }
+    .s4 { bottom: 20%; right: 12%; font-size: 32px; animation-delay: .3s; }
+    @keyframes twinkle { from { opacity: .35; transform: scale(.75) rotate(0); } to { opacity: 1; transform: scale(1.2) rotate(18deg); } }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(90vw, 560px);
+      min-height: 340px;
+      padding: 55px 28px 48px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,231,246,.68));
+      box-shadow: 0 18px 60px rgba(191, 57, 133, .22), inset 0 0 28px rgba(255,255,255,.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .heart {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 42px;
+      filter: drop-shadow(0 4px 5px rgba(221, 65, 147, .2));
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: #e33c91;
+      text-shadow: 2px 2px 0 #fff, 4px 5px 0 rgba(255, 137, 197, .35);
+    }
+
+    .subtitle {
+      margin: 0 0 32px;
+      color: #b45b91;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    button {
+      min-width: 112px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 27px;
+      font: 700 1rem inherit;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 0 rgba(170, 48, 115, .16), 0 10px 20px rgba(205, 65, 145, .18);
+    }
+
+    #yesBtn {
+      color: white;
+      background: linear-gradient(135deg, #ff75b9, #ed3f96);
+    }
+    #yesBtn:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 9px 0 rgba(170,48,115,.13), 0 14px 24px rgba(205,65,145,.25); }
+
+    #noBtn {
+      color: #d94d91;
+      background: white;
+      border: 1px solid #ffd0e7;
+      touch-action: none;
+    }
+
+    .tiny {
+      margin-top: 28px;
+      font-size: .78rem;
+      color: #c47ba5;
+    }
+
+    .celebration h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); }
+    .celebration .heart { animation: heartbeat .7s ease-in-out infinite alternate; }
+    @keyframes heartbeat { to { transform: scale(1.22); } }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 45px 18px 38px; min-height: 320px; }
+      .buttons { gap: 12px; }
+      button { min-width: 100px; padding: 13px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <span class="sparkle s1">✧</span>
+  <span class="sparkle s2">✦</span>
+  <span class="sparkle s3">✧</span>
+  <span class="sparkle s4">✦</span>
+
+  <main class="card" id="card">
+    <span class="heart" aria-hidden="true">💗</span>
+    <h1 id="question">Will u marry me?</h1>
+    <p class="subtitle" id="subtitle">Choose wisely… there's only one right answer ♡</p>
+    <div class="buttons" id="buttons">
+      <button id="yesBtn" type="button">YES! 💍</button>
+      <button id="noBtn" type="button">No</button>
+    </div>
+    <p class="tiny" id="tiny">♡ made with love & a little sparkle ♡</p>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    // Move the NO button to a random safe spot whenever someone approaches it.
+    function dodgeNo() {
+      const padding = 12;
+      const buttonRect = noBtn.getBoundingClientRect();
+
+      // Switch to fixed positioning so it can dodge anywhere in the viewport.
+      noBtn.style.position = "fixed";
+      noBtn.style.zIndex = "4";
+
+      const maxX = Math.max(padding, window.innerWidth - buttonRect.width - padding);
+      const maxY = Math.max(padding, window.innerHeight - buttonRect.height - padding);
+      const x = padding + Math.random() * (maxX - padding);
+      const y = padding + Math.random() * (maxY - padding);
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("pointerenter", dodgeNo);
+    noBtn.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      dodgeNo();
+    });
+    noBtn.addEventListener("focus", dodgeNo);
+
+    // Confetti celebration
+    let pieces = [];
+    let animationFrame;
+    const colors = ["#ff4fa3", "#ffc1df", "#ffffff", "#c9a0ff", "#ffda6b", "#ff83c2"];
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const count = 220;
+      pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random() * window.innerHeight,
+        width: 5 + Math.random() * 8,
+        height: 7 + Math.random() * 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 2 + Math.random() * 5,
+        drift: (Math.random() - 0.5) * 3,
+        rotation: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.18
+      }));
+      cancelAnimationFrame(animationFrame);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      pieces.forEach((p) => {
+        p.y += p.speed;
+        p.x += p.drift + Math.sin(p.y / 35) * 0.7;
+        p.rotation += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
+        ctx.restore();
+      });
+      pieces = pieces.filter((p) => p.y < window.innerHeight + 30);
+      if (pieces.length) animationFrame = requestAnimationFrame(animateConfetti);
+      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      card.classList.add("celebration");
+      document.getElementById("question").textContent = "SHE SAID YES!!!";
+      document.getElementById("subtitle").textContent = "Best. Day. Ever. 💍💕";
+      document.getElementById("buttons").remove();
+      document.getElementById("tiny").textContent = "I love you! ♡";
+      document.querySelector(".heart").textContent = "💖";
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
