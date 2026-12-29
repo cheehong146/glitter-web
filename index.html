@@ -128,6 +128,8 @@
       background: white;
       border: 1px solid #ffd0e7;
       touch-action: none;
+      position: relative;
+      transition: transform .22s ease;
     }
 
     .tiny {
@@ -186,27 +188,18 @@
     const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
 
-    // Move the NO button to a random safe spot whenever someone approaches it.
+    // Give the NO button a small dodge nearby, rather than sending it across the screen.
     function dodgeNo() {
-      const padding = 12;
-      const buttonRect = noBtn.getBoundingClientRect();
-
-      // Switch to fixed positioning so it can dodge anywhere in the viewport.
-      noBtn.style.position = "fixed";
-      noBtn.style.zIndex = "4";
-
-      const maxX = Math.max(padding, window.innerWidth - buttonRect.width - padding);
-      const maxY = Math.max(padding, window.innerHeight - buttonRect.height - padding);
-      const x = padding + Math.random() * (maxX - padding);
-      const y = padding + Math.random() * (maxY - padding);
-
-      noBtn.style.left = `${x}px`;
-      noBtn.style.top = `${y}px`;
+      const maxMove = 42;
+      const x = (Math.random() * 2 - 1) * maxMove;
+      const y = (Math.random() * 2 - 1) * maxMove;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
     }
 
     noBtn.addEventListener("pointerenter", dodgeNo);
     noBtn.addEventListener("pointerdown", (event) => {
       event.preventDefault();
+      document.getElementById("subtitle").textContent = "U hate me don't you? :(";
       dodgeNo();
     });
     noBtn.addEventListener("focus", dodgeNo);
